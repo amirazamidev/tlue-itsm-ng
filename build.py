@@ -3,7 +3,7 @@ from pathlib import Path
 out="""#!/usr/bin/env bash
 set -euo pipefail
 mode=${1:-install}
-case "$mode" in check|install|restore|verify) ;; *) exit 2;; esac
+case "$mode" in check|install|update|restore|verify) ;; *) exit 2;; esac
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 cd "$tmp"
@@ -18,9 +18,11 @@ if [[ $EUID != 0 || ! -f /usr/share/itsm-ng/inc/define.php ]]; then
  exit 1
 fi
 for tool in python3 php runuser; do command -v "$tool" >/dev/null || { echo "Missing $tool"; exit 1; }; done
+if [[ $mode == update ]]; then mode=install; fi
 python3 install.py "$mode"
 if [[ $mode != check ]]; then
  cd /usr/share/itsm-ng
+ runuser -u www-data -- php -r 'require "inc/includes.php"; $c=Config::getCache("cache_trans","core",true); if ($c && !$c->clear()) {exit(1);}'
  runuser -u www-data -- php bin/console itsmng:system:clear_cache
 fi
 """
