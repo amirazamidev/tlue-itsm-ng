@@ -1,0 +1,12 @@
+html:lang(fa) {direction:rtl}
+html:lang(fa) body,html:lang(fa) :is(input,textarea,select,button,.select2-container){font-family:Tahoma,Arial,sans-serif}
+html:lang(fa) :is(input[type=email],input[type=url],input[type=tel],input[type=password],pre,code){direction:ltr;unicode-bidi:isolate}
+html:lang(fa) :is(.dropdown-menu,.form-label,.select2-results__option){text-align:start}
+html:lang(fa) #main-test {direction:ltr}
+html:lang(fa) #main-test > * {direction:rtl}
+html:lang(fa) #header_top,html:lang(fa) #firstboxlogin,html:lang(fa) #logo_login,html:lang(fa) #text-login{--bs-header:#0B0F19;--bs-nav:#0B0F19;--bs-nav-text:#f6f8fc;background-color:#0B0F19;color:#f6f8fc}
+html:lang(fa) #c_logo,html:lang(fa) #logo_login{background-image:url(tlue.png)!important;background-repeat:no-repeat;background-position:center;background-size:contain}
+html:lang(fa) #c_logo{background-size:auto 155%}
+html:lang(fa) #firstboxlogin input[type=submit],html:lang(fa) .btn-primary{background:#ffb953;border-color:#ffb953;color:#0B0F19}
+html:lang(fa) #firstboxlogin input[type=submit]:hover,html:lang(fa) .btn-primary:hover{background:#ffce8a;color:#0B0F19}
+html:lang(fa) #login_password::placeholder{text-align:right}
