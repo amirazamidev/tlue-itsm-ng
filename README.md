@@ -1,9 +1,9 @@
 # ITSM-NG فارسی طلوع
 
-برای نسخه ۲.۱.۱۲ نصب‌شده در کانتینر Debian با مسیر /usr/share/itsm-ng. فارسی‌سازی جزئی است. دستور را با کاربر root داخل کانتینر اجرا کنید، نه روی میزبان Proxmox. ابتدا از کانتینر پشتیبان بگیرید.
+برای نسخه‌های ۲.۱.۱۱ و ۲.۱.۱۲ نصب‌شده در کانتینر Debian با مسیر /usr/share/itsm-ng. فارسی‌سازی جزئی است. دستور را با کاربر root داخل کانتینر اجرا کنید، نه روی میزبان Proxmox. ابتدا از کانتینر پشتیبان بگیرید.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/amirazamidev/tlue-itsm-ng/v0.1.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/amirazamidev/tlue-itsm-ng/v0.1.1/install.sh | bash
 ```
 
 برای بررسی سازگاری بدون نصب، در انتهای دستور به جای bash از `bash -s -- check` و برای بازگردانی از `bash -s -- restore` استفاده کنید. پیش از ارتقای برنامه تغییرات را بازگردانید. پس از ورود زبان حساب را فارسی انتخاب کنید.

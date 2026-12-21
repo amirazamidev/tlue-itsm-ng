@@ -28,7 +28,9 @@ def run(root,backup,mode):
   backup.rename(backup.with_name('tlue-restored-'+str(os.stat(backup).st_mtime_ns)))
   print('Restored')
   return
- if "define('ITSM_VERSION', '2.1.12')" not in (root/'inc/define.php').read_text():raise SystemExit('Expected ITSM-NG 2.1.12')
+ definitions=(root/'inc/define.php').read_text(encoding="utf-8")
+ if not any(f"define('ITSM_VERSION', '{v}')" in definitions for v in ('2.1.11','2.1.12')):
+  raise SystemExit('Expected ITSM-NG 2.1.11 or 2.1.12')
  changes={'locales/fa_IR.mo':(src/'fa_IR.mo').read_bytes(),'pics/tlue.png':(src/'logo.png').read_bytes(),'pics/tlue.css':(src/'tlue.css').read_bytes()}
  def patch(k,a,b):
   data=changes.get(k,(root/k).read_bytes())
